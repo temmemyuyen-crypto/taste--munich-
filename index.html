@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Munich Challenge</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; font-family: "Helvetica Neue", Arial, sans-serif; color: #fff; background: #080604; overflow-x: hidden; }
+    body {
+      min-height: 100vh;
+      background-image:
+        linear-gradient(180deg, rgba(2,3,5,.20) 0%, rgba(7,5,3,.30) 48%, rgba(4,3,2,.86) 100%),
+        url("1000016624.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    .page { position: relative; min-height: 100vh; padding: 42px 28px 38px; display: flex; flex-direction: column; align-items: center; }
+    .nav { position: absolute; top: 38px; right: 72px; display: flex; gap: 26px; align-items: center; font-size: 17px; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+    .nav span:first-child { color: #fff4d0; position: relative; }
+    .nav span:first-child::after { content: ""; position: absolute; left: -8px; right: -8px; bottom: -12px; height: 2px; background: linear-gradient(90deg, transparent, #f6c76e, transparent); box-shadow: 0 0 12px #f3b248; }
+    .nav i { width: 2px; height: 17px; background: rgba(246,199,110,.7); display: block; }
+    .hero { width: min(760px, 92vw); margin-top: 205px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .subtitle { font-size: clamp(22px, 2.7vw, 32px); font-weight: 400; text-shadow: 0 3px 14px rgba(0,0,0,.85); margin-bottom: 18px; }
+    .ornament { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 24px; color: #f4c06a; opacity: .95; }
+    .ornament::before, .ornament::after { content: ""; width: 82px; height: 1px; background: linear-gradient(90deg, transparent, #f4c06a); box-shadow: 0 0 8px rgba(244,192,106,.65); }
+    .ornament::after { background: linear-gradient(90deg, #f4c06a, transparent); }
+    .diamond { width: 10px; height: 10px; border: 1px solid #f4c06a; transform: rotate(45deg); box-shadow: 0 0 10px rgba(244,192,106,.65); }
+    .label { font-size: clamp(21px, 2.6vw, 31px); color: #f2bd64; font-weight: 700; text-shadow: 0 0 14px rgba(246,181,68,.45), 0 2px 12px rgba(0,0,0,.9); margin-bottom: 8px; }
+    .servus-wrap { position: relative; display: inline-block; margin: 2px 0 48px; animation: floatServus 4.8s ease-in-out infinite; will-change: transform, filter; }
+    .servus {
+      font-size: clamp(76px, 13.6vw, 178px); line-height: .86; font-weight: 900; letter-spacing: .055em; color: #fff0c0; text-transform: uppercase;
+      text-shadow: 0 0 3px #fff, 0 0 10px #ffd576, 0 0 22px #ffb434, 0 0 46px rgba(255,154,28,.95), 0 0 76px rgba(248,132,25,.74), 0 8px 18px rgba(0,0,0,.8);
+      -webkit-text-stroke: 2px rgba(255,238,184,.84);
+      animation: glowPulse 2.8s ease-in-out infinite;
+    }
+    .servus-wrap::before, .servus-wrap::after { content: ""; position: absolute; top: 45%; width: 58px; height: 42px; background: linear-gradient(#ffc863,#ffc863) center/52px 3px no-repeat; filter: drop-shadow(0 0 8px rgba(255,181,58,.85)); opacity: .85; }
+    .servus-wrap::before { left: -76px; transform: rotate(22deg); }
+    .servus-wrap::after { right: -72px; transform: rotate(-22deg); }
+    @keyframes floatServus { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.012); } }
+    @keyframes glowPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+    .code-list { margin-top: -6px; text-align: left; display: grid; gap: 14px; font-size: clamp(18px, 2.1vw, 27px); text-shadow: 0 2px 12px rgba(0,0,0,.95); }
+    .code-line { display: grid; grid-template-columns: 44px auto; align-items: center; gap: 13px; }
+    .letter { width: 40px; height: 40px; border: 2px solid #f5c66e; color: #fff3cb; border-radius: 50%; display: grid; place-items: center; font-weight: 800; box-shadow: 0 0 14px rgba(242,184,75,.5), inset 0 0 12px rgba(242,184,75,.18); }
+    .meaning { font-weight: 400; }
+    .bottom-text { margin-top: auto; padding-top: 88px; text-align: center; max-width: 900px; font-size: clamp(16px, 1.7vw, 23px); line-height: 1.55; text-shadow: 0 3px 14px rgba(0,0,0,.95); }
+    .arrow { margin-top: 44px; width: 42px; height: 42px; position: relative; animation: arrowMove 1.9s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(246,190,95,.95)); }
+    .arrow::before, .arrow::after { content: ""; position: absolute; top: 12px; width: 28px; height: 3px; background: #f6c06b; border-radius: 3px; }
+    .arrow::before { left: -1px; transform: rotate(45deg); }
+    .arrow::after { right: -1px; transform: rotate(-45deg); }
+    @keyframes arrowMove { 0%,100% { transform: translateY(0); opacity: .8; } 50% { transform: translateY(10px); opacity: 1; } }
+    @media (max-width: 760px) {
+      body { background-position: center top; background-attachment: scroll; }
+      .page { padding: 26px 18px 30px; }
+      .nav { position: static; margin-left: auto; margin-right: auto; gap: 13px; font-size: 12px; }
+      .hero { margin-top: 138px; }
+      .servus { -webkit-text-stroke: 1px rgba(255,238,184,.84); }
+      .servus-wrap::before, .servus-wrap::after { display: none; }
+      .code-list { gap: 10px; }
+      .letter { width: 34px; height: 34px; }
+      .code-line { grid-template-columns: 36px auto; }
+      .bottom-text { padding-top: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav"><span>Decode</span><i></i><span>Explore</span><i></i><span>Connect</span></nav>
+    <section class="hero">
+      <p class="subtitle">You decoded Munich.</p>
+      <div class="ornament"><span class="diamond"></span></div>
+      <p class="label">Das Lösungswort ist:</p>
+      <div class="servus-wrap"><h1 class="servus">Servus</h1></div>
+      <div class="ornament"><span class="diamond"></span></div>
+      <div class="code-list">
+        <div class="code-line"><span class="letter">S</span><span class="meaning">– Syrisch</span></div>
+        <div class="code-line"><span class="letter">E</span><span class="meaning">– Äthiopisch</span></div>
+        <div class="code-line"><span class="letter">R</span><span class="meaning">– Russisch</span></div>
+        <div class="code-line"><span class="letter">V</span><span class="meaning">– Vietnamesisch</span></div>
+        <div class="code-line"><span class="letter">U</span><span class="meaning">– Ungarisch</span></div>
+        <div class="code-line"><span class="letter">S</span><span class="meaning">– Spanisch</span></div>
+      </div>
+    </section>
+    <section class="bottom-text">
+      <p>Ein typisch bayerisches Wort —<br>zusammengesetzt aus den internationalen Seiten Münchens.<br>Danke, dass ihr München aus einer neuen Perspektive entdeckt habt.</p>
+      <div class="arrow"></div>
+    </section>
+  </main>
+</body>
+</html>
